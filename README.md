@@ -2,42 +2,81 @@
 
 A shareable Hermes skill for upgrading the bundled LangMem provider from a basic memory hookup into a structured local memory architecture.
 
-## What it covers
+## Why this exists
 
-- typed profile lane
-- provenance metadata
-- debounced background sync
-- retrieval reranking
-- episodic memory lane
-- deterministic eval harness
-- reviewed procedural-memory workflow stub
+Hermes can already wire in LangMem, but basic memory enablement is not the same thing as a disciplined memory architecture.
 
-## Who it's for
+This skill packages a practical upgrade path for Hermes users who want memory to become:
+- more structured
+- more inspectable
+- easier to test locally
+- safer to evolve over time
 
-Hermes users who already have the LangMem provider wired into their repo and want a more inspectable, testable, and disciplined memory system.
+## What it adds
+
+This skill walks a Hermes repo through:
+
+- a typed profile lane for stable user facts
+- provenance-aware metadata on memory rows
+- debounced background extraction
+- lightweight retrieval reranking using local metadata
+- a separate episodic lane for reusable successful interaction patterns
+- a deterministic evaluation harness
+- a reviewed procedural-memory workflow stub for prompt optimization
+
+## What it does not try to do
+
+This is intentionally **not**:
+- a drop-in Python package
+- a hosted memory backend
+- an embeddings-first redesign
+- an auto-patching prompt optimizer
+
+It is an implementation recipe for improving the bundled Hermes LangMem provider in place.
+
+## Repo contents
+
+- `SKILL.md` — main implementation skill
+- `references/architecture.md` — architecture overview and lane model
+- `references/test-matrix.md` — focused verification commands and what they prove
+- `templates/langmem-eval-rubric.md` — reusable eval rubric
+- `templates/langmem-procedural-memory-loop.md` — reusable reviewed prompt-memory policy template
+
+## Assumptions
+
+This skill assumes:
+- you already have a Hermes repo
+- that repo already includes the bundled LangMem provider
+- you want to improve the existing provider seam rather than replace it
 
 ## Install
 
-Copy this skill into:
+Copy this repo or just the skill directory into:
 
 ```bash
 ~/.hermes/skills/software-development/hermes-langmem-memory-architecture-upgrade/
 ```
 
-Then load it by name:
+Then load the skill by name:
 
 ```text
 hermes-langmem-memory-architecture-upgrade
 ```
 
-## Main files
+## Verification flow
 
-- `SKILL.md`
-- `references/architecture.md`
-- `references/test-matrix.md`
-- `templates/langmem-eval-rubric.md`
-- `templates/langmem-procedural-memory-loop.md`
+Typical focused verification after applying the upgrade:
 
-## Assumption
+```bash
+pytest tests/agent/test_langmem_provider.py tests/agent/test_langmem_store.py tests/agent/test_langmem_profile_lane.py tests/agent/test_langmem_episodic_lane.py -q
+pytest -q -m integration tests/integration/test_langmem_eval.py
+python scripts/langmem_prompt_review.py --help
+```
 
-This skill assumes a Hermes repo with the bundled LangMem provider already present. It is an implementation recipe, not a drop-in package.
+## Best fit
+
+This is best for technical Hermes users who want a stronger memory system without jumping straight to new infrastructure.
+
+## License
+
+MIT
